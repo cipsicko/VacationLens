@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="560" viewBox="0 0 800 560" font-family="Arial, sans-serif">
+
+  <!-- Background -->
+  <rect width="800" height="560" fill="#f5f7fa"/>
+
+  <!-- Title bar -->
+  <rect x="0" y="0" width="800" height="48" fill="#1565c0"/>
+  <text x="400" y="30" text-anchor="middle" fill="#fff" font-size="17" font-weight="700">How to find your data on the pay slip</text>
+
+  <!-- Pay slip card -->
+  <rect x="40" y="68" width="430" height="460" rx="8" fill="#fff" stroke="#cdd5e0" stroke-width="1.5"/>
+
+  <!-- Pay slip header -->
+  <rect x="40" y="68" width="430" height="44" rx="8" fill="#e3eaf6"/>
+  <text x="255" y="95" text-anchor="middle" fill="#1565c0" font-size="13" font-weight="700">MONTHLY PAY SLIP — Sample Company S.p.A.</text>
+
+  <!-- Column headers -->
+  <rect x="40" y="112" width="430" height="24" fill="#f0f4fb"/>
+  <text x="60" y="128" fill="#555" font-size="11" font-weight="700">DESCRIPTION</text>
+  <text x="310" y="128" text-anchor="middle" fill="#555" font-size="11" font-weight="700">RESIDUE</text>
+  <text x="430" y="128" text-anchor="middle" fill="#555" font-size="11" font-weight="700">ACCRUED</text>
+
+  <!-- Divider -->
+  <line x1="40" y1="136" x2="470" y2="136" stroke="#cdd5e0" stroke-width="1"/>
+
+  <!-- Vacation row -->
+  <rect x="40" y="136" width="430" height="40" fill="#fff"/>
+  <text x="60" y="161" fill="#222" font-size="12">Ferie / Vacation</text>
+  <text x="310" y="161" text-anchor="middle" fill="#1565c0" font-size="13" font-weight="700">48,00</text>
+  <text x="430" y="161" text-anchor="middle" fill="#333" font-size="13">72,00</text>
+  <line x1="40" y1="176" x2="470" y2="176" stroke="#eef1f6" stroke-width="1"/>
+
+  <!-- ROL row -->
+  <rect x="40" y="176" width="430" height="40" fill="#fafbfd"/>
+  <text x="60" y="201" fill="#222" font-size="12">ROL / Hours Bank</text>
+  <text x="310" y="201" text-anchor="middle" fill="#7b1fa2" font-size="13" font-weight="700">16,00</text>
+  <text x="430" y="201" text-anchor="middle" fill="#333" font-size="13">24,00</text>
+  <line x1="40" y1="216" x2="470" y2="216" stroke="#eef1f6" stroke-width="1"/>
+
+  <!-- Other rows (greyed out) -->
+  <rect x="40" y="216" width="430" height="36" fill="#fff"/>
+  <text x="60" y="239" fill="#bbb" font-size="12">Malattia / Sick Leave</text>
+  <text x="310" y="239" text-anchor="middle" fill="#bbb" font-size="12">—</text>
+  <text x="430" y="239" text-anchor="middle" fill="#bbb" font-size="12">—</text>
+  <line x1="40" y1="252" x2="470" y2="252" stroke="#eef1f6" stroke-width="1"/>
+
+  <rect x="40" y="252" width="430" height="36" fill="#fafbfd"/>
+  <text x="60" y="275" fill="#bbb" font-size="12">Straordinario / Overtime</text>
+  <text x="310" y="275" text-anchor="middle" fill="#bbb" font-size="12">—</text>
+  <text x="430" y="275" text-anchor="middle" fill="#bbb" font-size="12">—</text>
+  <line x1="40" y1="288" x2="470" y2="288" stroke="#eef1f6" stroke-width="1"/>
+
+  <!-- More greyed rows -->
+  <rect x="40" y="288" width="430" height="36" fill="#fff"/>
+  <text x="60" y="311" fill="#bbb" font-size="12">Indennità / Allowance</text>
+  <text x="310" y="311" text-anchor="middle" fill="#bbb" font-size="12">—</text>
+  <text x="430" y="311" text-anchor="middle" fill="#bbb" font-size="12">—</text>
+  <line x1="40" y1="324" x2="470" y2="324" stroke="#eef1f6" stroke-width="1"/>
+
+  <rect x="40" y="324" width="430" height="36" fill="#fafbfd"/>
+  <text x="60" y="347" fill="#bbb" font-size="12">TFR / Severance Pay</text>
+  <text x="310" y="347" text-anchor="middle" fill="#bbb" font-size="12">—</text>
+  <text x="430" y="347" text-anchor="middle" fill="#bbb" font-size="12">—</text>
+  <line x1="40" y1="360" x2="470" y2="360" stroke="#eef1f6" stroke-width="1"/>
+
+  <!-- Footer totals area -->
+  <rect x="40" y="448" width="430" height="80" rx="0" fill="#f0f4fb"/>
+  <rect x="40" y="448" width="430" height="1" fill="#cdd5e0"/>
+  <text x="60" y="472" fill="#555" font-size="11">Net Pay</text>
+  <text x="430" y="472" text-anchor="middle" fill="#bbb" font-size="12">—</text>
+  <text x="60" y="494" fill="#555" font-size="11">Gross Pay</text>
+  <text x="430" y="494" text-anchor="middle" fill="#bbb" font-size="12">—</text>
+
+  <!-- ── Callout 1: Vacation Residue ── -->
+  <!-- Highlight box over "48,00" -->
+  <rect x="285" y="140" width="56" height="30" rx="3" fill="none" stroke="#1565c0" stroke-width="2" stroke-dasharray="4,2"/>
+  <!-- Arrow line -->
+  <line x1="341" y1="155" x2="505" y2="155" stroke="#1565c0" stroke-width="1.5" marker-end="url(#arr-blue)"/>
+  <!-- Label bubble -->
+  <rect x="505" y="136" width="220" height="38" rx="6" fill="#1565c0"/>
+  <text x="515" y="152" fill="#fff" font-size="11" font-weight="700">① Vacation Residue</text>
+  <text x="515" y="167" fill="#dce8ff" font-size="10">Remaining vacation hours (residuo ferie)</text>
+
+  <!-- ── Callout 2: Vacation Accrued ── -->
+  <rect x="400" y="140" width="56" height="30" rx="3" fill="none" stroke="#42a5f5" stroke-width="2" stroke-dasharray="4,2"/>
+  <line x1="456" y1="148" x2="505" y2="200" stroke="#42a5f5" stroke-width="1.5" marker-end="url(#arr-lblue)"/>
+  <rect x="505" y="186" width="220" height="38" rx="6" fill="#42a5f5"/>
+  <text x="515" y="202" fill="#fff" font-size="11" font-weight="700">② Vacation Accrued (Dec est.)</text>
+  <text x="515" y="217" fill="#e8f4ff" font-size="10">Total accrued by year-end (maturato)</text>
+
+  <!-- ── Callout 3: ROL Residue ── -->
+  <rect x="285" y="180" width="56" height="30" rx="3" fill="none" stroke="#7b1fa2" stroke-width="2" stroke-dasharray="4,2"/>
+  <line x1="341" y1="195" x2="505" y2="248" stroke="#7b1fa2" stroke-width="1.5" marker-end="url(#arr-purple)"/>
+  <rect x="505" y="234" width="220" height="38" rx="6" fill="#7b1fa2"/>
+  <text x="515" y="250" fill="#fff" font-size="11" font-weight="700">③ ROL Residue</text>
+  <text x="515" y="265" fill="#ead6f5" font-size="10">Remaining hours bank (residuo ROL)</text>
+
+  <!-- ── Callout 4: ROL Accrued ── -->
+  <rect x="400" y="180" width="56" height="30" rx="3" fill="none" stroke="#ce93d8" stroke-width="2" stroke-dasharray="4,2"/>
+  <line x1="456" y1="195" x2="505" y2="296" stroke="#ce93d8" stroke-width="1.5" marker-end="url(#arr-lpurple)"/>
+  <rect x="505" y="282" width="220" height="38" rx="6" fill="#ce93d8"/>
+  <text x="515" y="298" fill="#4a0072" font-size="11" font-weight="700">④ ROL Accrued (Dec est.)</text>
+  <text x="515" y="313" fill="#4a0072" font-size="10">Total accrued by year-end (maturato)</text>
+
+  <!-- Arrow markers -->
+  <defs>
+    <marker id="arr-blue" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#1565c0"/>
+    </marker>
+    <marker id="arr-lblue" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#42a5f5"/>
+    </marker>
+    <marker id="arr-purple" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#7b1fa2"/>
+    </marker>
+    <marker id="arr-lpurple" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#ce93d8"/>
+    </marker>
+  </defs>
+
+  <!-- Bottom note -->
+  <text x="400" y="540" text-anchor="middle" fill="#888" font-size="10">
+    Replace this image with your actual pay slip guide — client/public/help-images/payslip-guide.svg
+  </text>
+</svg>

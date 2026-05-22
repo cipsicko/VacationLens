@@ -1,0 +1,117 @@
+{
+  "appName": "Vacation Lens",
+  "appSubtitle": "Vacation Balance Manager",
+
+  "nav": {
+    "enterSlipData": "Enter Slip Data"
+  },
+
+  "home": {
+    "headline": "Your vacation balance, at a glance",
+    "subheadline": "Enter your latest pay slip data to see your real availability.",
+    "card": {
+      "title": "Enter Monthly Slip Data",
+      "description": "Fill in the values from your pay slip — vacation and ROL hours — to calculate your exact balance and projections.",
+      "cta": "Enter Slip Data"
+    }
+  },
+
+  "dashboard": {
+    "title": "Dashboard",
+    "subtitle": "Overview of your vacation balance and availability"
+  },
+
+  "footer": {
+    "copyright": "Vacation Lens © {{year}}"
+  },
+
+  "summaryCards": {
+    "currentAvailability": {
+      "title": "Current Availability",
+      "unit": "hrs",
+      "days": "≈ {{count}} working days",
+      "lowBalance": "Low balance"
+    },
+    "companyCommitments": {
+      "title": "Company Commitments",
+      "upcomingHours": "hrs upcoming",
+      "fridayOff": "Friday Off days",
+      "fixedClosures": "Fixed Closures",
+      "more": "+{{count}} more"
+    },
+    "yearlyProgress": {
+      "title": "Yearly Progress",
+      "used": "used",
+      "committedLabel": "Committed / Used",
+      "decEstimate": "Dec 31 estimate: {{hours}} hrs",
+      "remaining": "{{pct}}% remaining"
+    }
+  },
+
+  "calendar": {
+    "title": "Company Calendar",
+    "legend": {
+      "fridayOff": "Friday Off",
+      "closure": "Company Closure"
+    },
+    "dayType": {
+      "working": "Working Day",
+      "friday": "Friday Off",
+      "closure": "Company Closure",
+      "weekend": "Weekend"
+    },
+    "dayReason": {
+      "working": "Regular working day",
+      "friday": "Company-wide day off",
+      "weekend": "Non-working day"
+    }
+  },
+
+  "dialog": {
+    "title": "Enter Monthly Slip Data",
+    "intro": "Enter the values from your latest payslip. All fields are in hours.",
+    "sections": {
+      "vacation": "Vacation",
+      "rol": "Paid Compensation (ROL)"
+    },
+    "fields": {
+      "vacationResidue": {
+        "label": "Vacation Residue",
+        "helper": "Remaining vacation hours carried over from your latest slip."
+      },
+      "vacationEstimate": {
+        "label": "Vacation Estimate at Dec 31",
+        "helper": "Projected vacation balance at the end of the year."
+      },
+      "rolResidue": {
+        "label": "Paid Compensation (ROL) Residue",
+        "helper": "Remaining ROL recuperation hours from your latest slip."
+      },
+      "rolEstimate": {
+        "label": "ROL Estimate at Dec 31",
+        "helper": "Projected ROL balance at the end of the year."
+      }
+    },
+    "validation": {
+      "required": "{{field}} is required.",
+      "mustBePositive": "Must be a positive number."
+    },
+    "actions": {
+      "cancel": "Cancel",
+      "save": "Save",
+      "saving": "Saving…"
+    },
+    "helpTooltip": "How to get this info?",
+    "helpDialogTitle": "Where to find these values on your pay slip",
+    "helpImageAlt": "Pay slip guide"
+  },
+
+  "availability": {
+    "title": "Real Availability",
+    "body": "Connect your account to see deductions for company off-days and requested leaves."
+  },
+
+  "errors": {
+    "configUnavailable": "Could not load company configuration. Check your connection or contact your administrator."
+  }
+}

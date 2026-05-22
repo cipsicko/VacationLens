@@ -1,0 +1,117 @@
+{
+  "appName": "Vacation Lens",
+  "appSubtitle": "Gestione Saldo Ferie",
+
+  "nav": {
+    "enterSlipData": "Inserisci Dati Busta Paga"
+  },
+
+  "home": {
+    "headline": "Il tuo saldo ferie, a colpo d'occhio",
+    "subheadline": "Inserisci i dati dell'ultima busta paga per vedere la tua disponibilità reale.",
+    "card": {
+      "title": "Inserisci Dati Mensili",
+      "description": "Compila i valori della busta paga — ore ferie e ROL — per calcolare il saldo esatto e le proiezioni a fine anno.",
+      "cta": "Inserisci Dati"
+    }
+  },
+
+  "dashboard": {
+    "title": "Pannello di Controllo",
+    "subtitle": "Panoramica del saldo ferie e della disponibilità"
+  },
+
+  "footer": {
+    "copyright": "Vacation Lens © {{year}}"
+  },
+
+  "summaryCards": {
+    "currentAvailability": {
+      "title": "Disponibilità Attuale",
+      "unit": "ore",
+      "days": "≈ {{count}} giorni lavorativi",
+      "lowBalance": "Saldo basso"
+    },
+    "companyCommitments": {
+      "title": "Impegni Aziendali",
+      "upcomingHours": "ore in arrivo",
+      "fridayOff": "Venerdì liberi",
+      "fixedClosures": "Chiusure fisse",
+      "more": "+{{count}} altri"
+    },
+    "yearlyProgress": {
+      "title": "Avanzamento Annuale",
+      "used": "utilizzato",
+      "committedLabel": "Impegnato / Utilizzato",
+      "decEstimate": "Stima al 31 dic: {{hours}} ore",
+      "remaining": "{{pct}}% rimanente"
+    }
+  },
+
+  "calendar": {
+    "title": "Calendario Aziendale",
+    "legend": {
+      "fridayOff": "Venerdì libero",
+      "closure": "Chiusura aziendale"
+    },
+    "dayType": {
+      "working": "Giorno lavorativo",
+      "friday": "Venerdì libero",
+      "closure": "Chiusura aziendale",
+      "weekend": "Fine settimana"
+    },
+    "dayReason": {
+      "working": "Giorno lavorativo ordinario",
+      "friday": "Giorno libero per tutta l'azienda",
+      "weekend": "Giorno non lavorativo"
+    }
+  },
+
+  "dialog": {
+    "title": "Inserisci Dati Mensili",
+    "intro": "Inserisci i valori dell'ultima busta paga. Tutti i campi sono in ore.",
+    "sections": {
+      "vacation": "Ferie",
+      "rol": "Recupero Ore Lavoro (ROL)"
+    },
+    "fields": {
+      "vacationResidue": {
+        "label": "Residuo Ferie",
+        "helper": "Ore ferie residue dall'ultima busta paga."
+      },
+      "vacationEstimate": {
+        "label": "Stima Ferie al 31 Dic",
+        "helper": "Saldo ferie previsto a fine anno."
+      },
+      "rolResidue": {
+        "label": "Residuo ROL",
+        "helper": "Ore ROL residue dall'ultima busta paga."
+      },
+      "rolEstimate": {
+        "label": "Stima ROL al 31 Dic",
+        "helper": "Saldo ROL previsto a fine anno."
+      }
+    },
+    "validation": {
+      "required": "{{field}} è obbligatorio.",
+      "mustBePositive": "Deve essere un numero positivo."
+    },
+    "actions": {
+      "cancel": "Annulla",
+      "save": "Salva",
+      "saving": "Salvataggio…"
+    },
+    "helpTooltip": "Come trovare queste informazioni?",
+    "helpDialogTitle": "Dove trovare questi valori sulla busta paga",
+    "helpImageAlt": "Guida busta paga"
+  },
+
+  "availability": {
+    "title": "Disponibilità Reale",
+    "body": "Collega il tuo account per vedere le detrazioni per i giorni liberi aziendali e le ferie richieste."
+  },
+
+  "errors": {
+    "configUnavailable": "Impossibile caricare la configurazione aziendale. Controlla la connessione o contatta l'amministratore."
+  }
+}

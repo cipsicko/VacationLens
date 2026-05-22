@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VacationLens — Admin</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #f4f6f8;
+      --surface: #ffffff;
+      --border: #dde1e7;
+      --primary: #1565c0;
+      --primary-light: #e8f0fe;
+      --danger: #c62828;
+      --danger-light: #fdecea;
+      --text: #1a1a2e;
+      --muted: #6b7280;
+      --radius: 8px;
+      --gap: 20px;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    /* ── Header ── */
+    header {
+      background: var(--primary);
+      color: #fff;
+      padding: 14px 28px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    header h1 { font-size: 17px; font-weight: 600; }
+    header span { font-size: 12px; opacity: .65; margin-left: 4px; }
+
+    /* ── Layout ── */
+    .layout {
+      min-height: calc(100vh - 49px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* ── Main ── */
+    main { padding: 28px; max-width: 720px; width: 100%; margin: 0 auto; }
+
+    .page { display: block; }
+
+    /* ── Card ── */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: var(--gap);
+    }
+    .card-title {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    /* ── Form ── */
+    .field { margin-bottom: 14px; }
+    label { display: block; font-weight: 500; margin-bottom: 5px; font-size: 13px; }
+    input[type="text"], input[type="number"], input[type="date"], select {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 14px;
+      color: var(--text);
+      background: #fff;
+      outline: none;
+      transition: border-color .15s;
+    }
+    input:focus, select:focus { border-color: var(--primary); }
+
+    .row { display: flex; gap: 10px; align-items: flex-end; }
+    .row .field { flex: 1; margin-bottom: 0; }
+
+    /* ── List items ── */
+    .list-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 10px;
+      background: var(--bg);
+      border-radius: 6px;
+      margin-bottom: 6px;
+      font-size: 13px;
+    }
+    .list-item span { flex: 1; }
+    .list-item .reason { color: var(--muted); margin-left: 4px; }
+
+    /* ── Buttons ── */
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 8px 16px;
+      transition: opacity .15s;
+    }
+    button:hover { opacity: .85; }
+    button:disabled { opacity: .45; cursor: not-allowed; }
+
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .btn-ghost {
+      background: transparent;
+      color: var(--muted);
+      padding: 4px 8px;
+      font-size: 18px;
+      line-height: 1;
+    }
+    .btn-ghost:hover { color: var(--danger); }
+    .btn-sm { padding: 5px 12px; }
+
+    /* ── Toast ── */
+    #toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      padding: 12px 18px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .25s;
+      max-width: 320px;
+    }
+    #toast.show { opacity: 1; }
+    #toast.ok { background: #1b5e20; color: #fff; }
+    #toast.err { background: var(--danger); color: #fff; }
+
+    /* ── Section divider ── */
+    .section-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+    .empty { color: var(--muted); font-size: 13px; padding: 8px 0; }
+    .loading { color: var(--muted); font-size: 13px; padding: 8px 0; font-style: italic; }
+    .btn-ghost.removing { opacity: .4; pointer-events: none; }
+  </style>
+</head>
+<body>
+
+<header>
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><path d="M13.5 6H12V2h-1v4H9.5L8 7.5 9.5 9H11v8H9.5L8 18.5 9.5 20H11v2h1v-2h1.5l1.5-1.5L13.5 17H12V9h1.5L15 7.5 13.5 6z"/></svg>
+  <h1>VacationLens <span>Admin</span></h1>
+</header>
+
+<div class="layout">
+  <main>
+
+    <!-- ══ Company Config ══════════════════════════════════════════════════ -->
+    <div id="page-company" class="page active">
+
+      <!-- Form -->
+      <form id="config-form" onsubmit="saveConfig(event)">
+        <div class="card">
+          <div class="card-title">Year</div>
+          <div class="field">
+            <label for="cfg-year">Calendar year</label>
+            <input type="number" id="cfg-year" value="2026" min="2000" max="2100" required onchange="loadConfig()" />
+          </div>
+        </div>
+
+        <!-- Friday Off Days -->
+        <div class="card">
+          <div class="section-row">
+            <div class="card-title" style="margin:0">Friday off days</div>
+          </div>
+          <div class="row" style="margin-bottom:12px">
+            <div class="field">
+              <label for="fri-date">Date (YYYY-MM-DD)</label>
+              <input type="date" id="fri-date" />
+            </div>
+            <button type="button" class="btn-outline btn-sm" onclick="addFriday()">+ Add</button>
+          </div>
+          <div id="friday-list"></div>
+        </div>
+
+        <!-- Fixed Closures -->
+        <div class="card">
+          <div class="section-row">
+            <div class="card-title" style="margin:0">Fixed closures</div>
+          </div>
+          <div class="row" style="margin-bottom:12px">
+            <div class="field">
+              <label for="cls-date">Date</label>
+              <input type="date" id="cls-date" />
+            </div>
+            <div class="field">
+              <label for="cls-reason">Reason</label>
+              <input type="text" id="cls-reason" placeholder="e.g. Christmas Day" />
+            </div>
+            <button type="button" class="btn-outline btn-sm" onclick="addClosure()">+ Add</button>
+          </div>
+          <div id="closure-list"></div>
+        </div>
+
+        <button type="submit" class="btn-primary" id="save-btn">Save config</button>
+      </form>
+    </div>
+
+  </main>
+</div>
+
+<div id="toast"></div>
+
+<script>
+  /* ── State ── */
+  const fridays = [];
+  const closures = [];
+
+  /* ── Toast ── */
+  let toastTimer;
+  function toast(msg, type = 'ok') {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.className = 'show ' + type;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.className = '', 3000);
+  }
+
+  /* ── DB helpers ── */
+  function currentYear() {
+    return parseInt(document.getElementById('cfg-year').value, 10);
+  }
+
+  async function saveToDb() {
+    const res = await fetch('/api/admin/company-config', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        year: currentYear(),
+        friday_off_days: [...fridays],
+        fixed_closures: [...closures],
+      }),
+    });
+    const json = await res.json();
+    if (!res.ok) throw new Error(json.error || 'Save failed.');
+    return json;
+  }
+
+  /* ── Load config from DB ── */
+  async function loadConfig() {
+    fridays.length = 0;
+    closures.length = 0;
+    document.getElementById('friday-list').innerHTML = '<div class="loading">Loading…</div>';
+    document.getElementById('closure-list').innerHTML = '<div class="loading">Loading…</div>';
+    try {
+      const res = await fetch(`/api/admin/company-config/${currentYear()}`);
+      if (res.status === 404) {
+        renderFridays();
+        renderClosures();
+        return;
+      }
+      if (!res.ok) throw new Error(`Server error ${res.status}`);
+      const { data } = await res.json();
+      fridays.push(...(data.friday_off_days || []));
+      closures.push(...(data.fixed_closures || []));
+    } catch (err) {
+      toast('Failed to load config: ' + err.message, 'err');
+    } finally {
+      renderFridays();
+      renderClosures();
+    }
+  }
+
+  /* ── Friday Off Days ── */
+  function addFriday() {
+    const val = document.getElementById('fri-date').value;
+    if (!val) return toast('Pick a date first.', 'err');
+    if (fridays.includes(val)) return toast('Already in the list.', 'err');
+    fridays.push(val);
+    fridays.sort();
+    renderFridays();
+    document.getElementById('fri-date').value = '';
+  }
+
+  async function removeFriday(date, btn) {
+    const i = fridays.indexOf(date);
+    if (i === -1) return;
+    fridays.splice(i, 1);
+    renderFridays();
+    try {
+      await saveToDb();
+      toast('Friday off day removed.');
+    } catch (err) {
+      toast(err.message, 'err');
+      fridays.splice(i, 0, date);
+      fridays.sort();
+      renderFridays();
+    }
+  }
+
+  function renderFridays() {
+    const el = document.getElementById('friday-list');
+    if (!fridays.length) { el.innerHTML = '<div class="empty">No Friday off days added.</div>'; return; }
+    el.innerHTML = fridays.map(d => `
+      <div class="list-item">
+        <span>${d}</span>
+        <button type="button" class="btn-ghost" onclick="removeFriday('${d}', this)" title="Remove">×</button>
+      </div>`).join('');
+  }
+
+  /* ── Fixed Closures ── */
+  function addClosure() {
+    const date = document.getElementById('cls-date').value;
+    const reason = document.getElementById('cls-reason').value.trim();
+    if (!date) return toast('Pick a date.', 'err');
+    if (!reason) return toast('Enter a reason.', 'err');
+    if (closures.find(c => c.date === date)) return toast('Date already in the list.', 'err');
+    closures.push({ date, reason });
+    closures.sort((a, b) => a.date.localeCompare(b.date));
+    renderClosures();
+    document.getElementById('cls-date').value = '';
+    document.getElementById('cls-reason').value = '';
+  }
+
+  async function removeClosure(date) {
+    const i = closures.findIndex(c => c.date === date);
+    if (i === -1) return;
+    const removed = closures.splice(i, 1)[0];
+    renderClosures();
+    try {
+      await saveToDb();
+      toast('Closure removed.');
+    } catch (err) {
+      toast(err.message, 'err');
+      closures.splice(i, 0, removed);
+      closures.sort((a, b) => a.date.localeCompare(b.date));
+      renderClosures();
+    }
+  }
+
+  function renderClosures() {
+    const el = document.getElementById('closure-list');
+    if (!closures.length) { el.innerHTML = '<div class="empty">No fixed closures added.</div>'; return; }
+    el.innerHTML = closures.map(c => `
+      <div class="list-item">
+        <span>${c.date}<span class="reason">— ${c.reason}</span></span>
+        <button type="button" class="btn-ghost" onclick="removeClosure('${c.date}')" title="Remove">×</button>
+      </div>`).join('');
+  }
+
+  /* ── Save Config ── */
+  async function saveConfig(e) {
+    e.preventDefault();
+    const btn = document.getElementById('save-btn');
+    btn.disabled = true;
+    btn.textContent = 'Saving…';
+    try {
+      const json = await saveToDb();
+      toast(json.message);
+    } catch (err) {
+      toast(err.message, 'err');
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Save config';
+    }
+  }
+
+  /* ── Init ── */
+  loadConfig();
+</script>
+</body>
+</html>

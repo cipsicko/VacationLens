@@ -1,0 +1,117 @@
+{
+  "appName": "Vacation Lens",
+  "appSubtitle": "Gestion du Solde de Congés",
+
+  "nav": {
+    "enterSlipData": "Saisir les Données de Fiche de Paie"
+  },
+
+  "home": {
+    "headline": "Votre solde de congés, en un coup d'œil",
+    "subheadline": "Saisissez les données de votre dernière fiche de paie pour voir votre disponibilité réelle.",
+    "card": {
+      "title": "Saisir les Données Mensuelles",
+      "description": "Renseignez les valeurs de votre fiche de paie — heures de congés et ROL — pour calculer votre solde exact et vos projections.",
+      "cta": "Saisir les Données"
+    }
+  },
+
+  "dashboard": {
+    "title": "Tableau de Bord",
+    "subtitle": "Aperçu de votre solde de congés et de votre disponibilité"
+  },
+
+  "footer": {
+    "copyright": "Vacation Lens © {{year}}"
+  },
+
+  "summaryCards": {
+    "currentAvailability": {
+      "title": "Disponibilité Actuelle",
+      "unit": "h",
+      "days": "≈ {{count}} jours ouvrés",
+      "lowBalance": "Solde faible"
+    },
+    "companyCommitments": {
+      "title": "Engagements de l'Entreprise",
+      "upcomingHours": "h à venir",
+      "fridayOff": "Vendredis libres",
+      "fixedClosures": "Fermetures fixes",
+      "more": "+{{count}} de plus"
+    },
+    "yearlyProgress": {
+      "title": "Progression Annuelle",
+      "used": "utilisé",
+      "committedLabel": "Engagé / Utilisé",
+      "decEstimate": "Estimation au 31 déc : {{hours}} h",
+      "remaining": "{{pct}}% restant"
+    }
+  },
+
+  "calendar": {
+    "title": "Calendrier de l'Entreprise",
+    "legend": {
+      "fridayOff": "Vendredi libre",
+      "closure": "Fermeture entreprise"
+    },
+    "dayType": {
+      "working": "Jour ouvré",
+      "friday": "Vendredi libre",
+      "closure": "Fermeture entreprise",
+      "weekend": "Week-end"
+    },
+    "dayReason": {
+      "working": "Journée de travail ordinaire",
+      "friday": "Jour de congé pour toute l'entreprise",
+      "weekend": "Jour non travaillé"
+    }
+  },
+
+  "dialog": {
+    "title": "Saisir les Données Mensuelles",
+    "intro": "Saisissez les valeurs de votre dernière fiche de paie. Tous les champs sont en heures.",
+    "sections": {
+      "vacation": "Congés",
+      "rol": "Récupération des Heures (ROL)"
+    },
+    "fields": {
+      "vacationResidue": {
+        "label": "Reliquat de Congés",
+        "helper": "Heures de congés restantes de votre dernière fiche de paie."
+      },
+      "vacationEstimate": {
+        "label": "Estimation Congés au 31 Déc",
+        "helper": "Solde de congés prévu en fin d'année."
+      },
+      "rolResidue": {
+        "label": "Reliquat ROL",
+        "helper": "Heures ROL restantes de votre dernière fiche de paie."
+      },
+      "rolEstimate": {
+        "label": "Estimation ROL au 31 Déc",
+        "helper": "Solde ROL prévu en fin d'année."
+      }
+    },
+    "validation": {
+      "required": "{{field}} est obligatoire.",
+      "mustBePositive": "Doit être un nombre positif."
+    },
+    "actions": {
+      "cancel": "Annuler",
+      "save": "Enregistrer",
+      "saving": "Enregistrement…"
+    },
+    "helpTooltip": "Comment trouver cette info ?",
+    "helpDialogTitle": "Où trouver ces valeurs sur votre fiche de paie",
+    "helpImageAlt": "Guide fiche de paie"
+  },
+
+  "availability": {
+    "title": "Disponibilité Réelle",
+    "body": "Connectez votre compte pour voir les déductions des jours fériés et des congés demandés."
+  },
+
+  "errors": {
+    "configUnavailable": "Impossible de charger la configuration de l'entreprise. Vérifiez votre connexion ou contactez votre administrateur."
+  }
+}
